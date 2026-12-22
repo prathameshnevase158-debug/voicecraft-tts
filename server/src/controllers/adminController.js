@@ -1,0 +1,2 @@
+import User from '../models/User.js';import Speech from '../models/Speech.js';
+export async function stats(req,res){const [users,speeches,favorites,recent]=await Promise.all([User.countDocuments(),Speech.countDocuments(),Speech.countDocuments({favorite:true}),Speech.find().sort({createdAt:-1}).limit(8).populate('user','name email')]);const byLanguage=await Speech.aggregate([{$group:{_id:'$language',count:{$sum:1}}},{$sort:{count:-1}}]);res.json({success:true,stats:{users,speeches,favorites,byLanguage,recent}});}

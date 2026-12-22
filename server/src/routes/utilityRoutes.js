@@ -1,0 +1,1 @@
+import {Router} from 'express';import {extractFile,uploadMiddleware,enhance} from '../controllers/utilityController.js';import {protect} from '../middleware/auth.js';const r=Router();r.post('/extract',protect,uploadMiddleware,extractFile);r.post('/enhance',protect,enhance);export default r;
